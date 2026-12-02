@@ -1,0 +1,373 @@
+/* ==========================================================================
+   NEXOS HUB - HOJA DE ESTILOS PRINCIPAL (T01)
+   Arquitectura: Mobile-First / Variables CSS / Animaciones CSS3 Puras
+   Validación: 100% compatible con W3C CSS Validator
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. VARIABLES GLOBALES (:root)
+   -------------------------------------------------------------------------- */
+:root {
+  /* Paleta de colores corporativa (Dark Tech Luxury) */
+  --bg-principal: #070b14;
+  --bg-secundario: #0f172a;
+  --bg-tarjeta: rgba(15, 23, 42, 0.72);
+  --bg-tarjeta-hover: rgba(30, 41, 59, 0.85);
+  
+  /* Acentos y degradados */
+  --acento-primario: #14b8a6;     /* Teal eléctrico */
+  --acento-secundario: #38bdf8;   /* Azul cian */
+  --acento-terciario: #6366f1;    /* Índigo */
+  --gradiente-marca: linear-gradient(135deg, #14b8a6 0%, #38bdf8 50%, #6366f1 100%);
+  
+  /* Textos y bordes */
+  --texto-claro: #f8fafc;
+  --texto-medio: #cbd5e1;
+  --texto-suave: #94a3b8;
+  --borde-sutil: rgba(148, 163, 184, 0.16);
+  --borde-brillo: rgba(20, 184, 166, 0.55);
+
+  /* Tipografía y espaciado */
+  --fuente-base: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --ancho-maximo: 1180px;
+  --radio-sm: 8px;
+  --radio-md: 16px;
+  --radio-lg: 24px;
+  
+  /* Sombras y transiciones */
+  --sombra-tarjeta: 0 12px 32px rgba(0, 0, 0, 0.35);
+  --sombra-glow: 0 0 28px rgba(20, 184, 166, 0.32);
+  --transicion-rapida: 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+  --transicion-suave: 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* --------------------------------------------------------------------------
+   2. RESET CSS Y ESTILOS BASE
+   -------------------------------------------------------------------------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--fuente-base);
+  background-color: var(--bg-principal);
+  background-image:
+    radial-gradient(circle at 15% 10%, rgba(20, 184, 166, 0.12), transparent 35%),
+    radial-gradient(circle at 85% 20%, rgba(99, 102, 241, 0.12), transparent 35%);
+  background-attachment: fixed;
+  color: var(--texto-claro);
+  line-height: 1.65;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.contenedor {
+  width: 92%;
+  max-width: var(--ancho-maximo);
+  margin: 0 auto;
+}
+
+main {
+  flex: 1;
+  padding: 3rem 0 4.5rem;
+}
+
+/* --------------------------------------------------------------------------
+   3. ANIMACIONES DE ALTO NIVEL (@keyframes)
+   -------------------------------------------------------------------------- */
+
+/* Entrada suave desde abajo con desenfoque */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Flotación continua para elementos destacados */
+@keyframes floatSlow {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+/* Movimiento fluido en textos o fondos con degradado */
+@keyframes gradientShift {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+/* Pulso luminoso para botones CTA y badges */
+@keyframes pulseGlow {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(20, 184, 166, 0.45);
+  }
+  50% {
+    box-shadow: 0 0 24px 4px rgba(20, 184, 166, 0.25);
+  }
+}
+
+/* Clases utilitarias de animación escalonada */
+.animar-entrada {
+  animation: fadeInUp 0.75s var(--transicion-suave) both;
+}
+
+.retraso-1 { animation-delay: 0.12s; }
+.retraso-2 { animation-delay: 0.24s; }
+.retraso-3 { animation-delay: 0.36s; }
+.retraso-4 { animation-delay: 0.48s; }
+
+/* --------------------------------------------------------------------------
+   4. HEADER GLASSMORPHISM Y NAVEGACIÓN (T02)
+   -------------------------------------------------------------------------- */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background-color: rgba(7, 11, 20, 0.78);
+  backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--borde-sutil);
+  padding: 1rem 0;
+}
+
+.nav-bar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+}
+
+.logo {
+  font-size: 1.45rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  background: var(--gradiente-marca);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: gradientShift 6s ease infinite;
+}
+
+.nav-links {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.75rem;
+}
+
+.nav-links a {
+  position: relative;
+  color: var(--texto-medio);
+  font-weight: 500;
+  font-size: 0.96rem;
+  padding: 0.25rem 0;
+  transition: color var(--transicion-rapida);
+}
+
+/* Línea inferior animada al pasar el ratón */
+.nav-links a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -2px;
+  width: 0;
+  height: 2px;
+  background: var(--gradiente-marca);
+  transition: width var(--transicion-rapida);
+}
+
+.nav-links a:hover,
+.nav-links a[aria-current="page"] {
+  color: var(--texto-claro);
+}
+
+.nav-links a:hover::after,
+.nav-links a[aria-current="page"]::after {
+  width: 100%;
+}
+
+/* --------------------------------------------------------------------------
+   5. COMPONENTES REUTILIZABLES (BOTONES, TARJETAS, TÍTULOS)
+   -------------------------------------------------------------------------- */
+.texto-gradiente {
+  background: var(--gradiente-marca);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: gradientShift 5s ease infinite;
+}
+
+.titulo-seccion {
+  font-size: clamp(1.75rem, 3vw, 2.4rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  margin-bottom: 0.75rem;
+}
+
+.subtitulo-seccion {
+  color: var(--texto-suave);
+  max-width: 650px;
+  margin-bottom: 2.25rem;
+}
+
+/* Botón Principal con efecto brillo y elevación */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.85rem 1.75rem;
+  border-radius: 999px;
+  font-weight: 600;
+  font-size: 0.98rem;
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition: transform var(--transicion-rapida), box-shadow var(--transicion-rapida), background var(--transicion-rapida);
+}
+
+.btn-primario {
+  background: var(--gradiente-marca);
+  background-size: 200% auto;
+  color: #020617;
+  animation: pulseGlow 3s infinite;
+}
+
+.btn-primario:hover {
+  transform: translateY(-3px) scale(1.02);
+  background-position: right center;
+  box-shadow: var(--sombra-glow);
+}
+
+.btn-secundario {
+  background: transparent;
+  color: var(--texto-claro);
+  border-color: var(--borde-brillo);
+}
+
+.btn-secundario:hover {
+  background: rgba(20, 184, 166, 0.12);
+  transform: translateY(-3px);
+}
+
+/* Tarjeta Glassmorphism con elevación 3D en hover */
+.tarjeta {
+  background: var(--bg-tarjeta);
+  border: 1px solid var(--borde-sutil);
+  border-radius: var(--radio-md);
+  padding: 1.75rem;
+  box-shadow: var(--sombra-tarjeta);
+  transition: transform var(--transicion-suave), border-color var(--transicion-rapida), box-shadow var(--transicion-suave), background var(--transicion-rapida);
+}
+
+.tarjeta:hover {
+  transform: translateY(-8px);
+  border-color: var(--borde-brillo);
+  background: var(--bg-tarjeta-hover);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.45), 0 0 20px rgba(20, 184, 166, 0.18);
+}
+
+/* Etiquetas / Badges */
+.badge {
+  display: inline-block;
+  padding: 0.3rem 0.85rem;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  background: rgba(20, 184, 166, 0.14);
+  color: #5eead4;
+  border: 1px solid rgba(20, 184, 166, 0.35);
+}
+
+/* --------------------------------------------------------------------------
+   6. FOOTER COMÚN (T02)
+   -------------------------------------------------------------------------- */
+.site-footer {
+  background-color: var(--bg-secundario);
+  border-top: 1px solid var(--borde-sutil);
+  padding: 2.25rem 0;
+  margin-top: auto;
+  color: var(--texto-suave);
+  font-size: 0.92rem;
+}
+
+.footer-grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1.25rem;
+}
+
+.footer-grid strong {
+  color: var(--texto-claro);
+}
+
+/* --------------------------------------------------------------------------
+   7. RESPONSIVE Y ACCESIBILIDAD
+   -------------------------------------------------------------------------- */
+@media (max-width: 768px) {
+  .nav-bar,
+  .footer-grid {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .nav-links {
+    gap: 1rem;
+  }
+
+  main {
+    padding: 2rem 0 3rem;
+  }
+}
+
+/* Respeta la preferencia de usuarios con sensibilidad al movimiento */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

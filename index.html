@@ -9,7 +9,7 @@
   <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
-  <!-- Cabecera común (T02) -->
+  <!-- Cabecera común con efecto glassmorphism (T02) -->
   <header class="site-header">
     <div class="contenedor nav-bar">
       <a href="index.html" class="logo">Nexos Hub</a>
@@ -25,14 +25,88 @@
   </header>
 
   <main class="contenedor">
-    <!-- Contenido reservado para T03 (Hero y servicios) y T04 (Galería y testimonios) -->
-    <section class="seccion-bloque animar-entrada">
-      <h1 class="titulo-seccion">Bienvenido a <span class="texto-gradiente">Nexos Hub</span></h1>
-      <p class="subtitulo-seccion">Tu espacio de coworking y formación tecnológica en Madrid.</p>
+    <!-- =========================================================
+         T03: SECCIÓN HERO (PORTADA Y PROPUESTA DE VALOR)
+         ========================================================= -->
+    <section class="hero animar-entrada" aria-labelledby="hero-titulo">
+      <span class="badge hero-badge">Coworking &amp; Campus Tech en Madrid</span>
+      <h1 id="hero-titulo" class="hero-titulo">
+        Donde el talento tecnológico <span class="texto-gradiente">construye el futuro</span>
+      </h1>
+      <p class="hero-descripcion">
+        Nexos Hub combina puestos de trabajo de alto rendimiento, salas equipadas y formación
+        práctica en IA, Cloud y Desarrollo Web para profesionales y startups que no se conforman.
+      </p>
+      <div class="hero-acciones">
+        <a href="contacto.html" class="btn btn-primario">Solicitar visita gratuita</a>
+        <a href="espacios.html" class="btn btn-secundario">Ver espacios y tarifas</a>
+      </div>
+
+      <!-- Métricas destacadas -->
+      <div class="hero-metricas animar-entrada retraso-2">
+        <div class="metrica-item">
+          <strong>10 Gbps</strong>
+          <span>Fibra simétrica redundante</span>
+        </div>
+        <div class="metrica-item">
+          <strong>24 / 7</strong>
+          <span>Acceso biométrico seguro</span>
+        </div>
+        <div class="metrica-item">
+          <strong>+40</strong>
+          <span>Talleres tech al año</span>
+        </div>
+      </div>
     </section>
+
+    <!-- =========================================================
+         T03: BLOQUE DE VENTAJAS Y SERVICIOS (3 ARTÍCULOS SEMÁNTICOS)
+         ========================================================= -->
+    <section class="seccion-bloque" aria-labelledby="ventajas-titulo">
+      <h2 id="ventajas-titulo" class="titulo-seccion animar-entrada">
+        Por qué elegir <span class="texto-gradiente">Nexos Hub</span>
+      </h2>
+      <p class="subtitulo-seccion animar-entrada retraso-1">
+        Diseñado por ingenieros y emprendedores para eliminar fricciones y acelerar tus proyectos.
+      </p>
+
+      <div class="grid-tres">
+        <!-- Ventaja 1 -->
+        <article class="tarjeta animar-entrada retraso-1">
+          <div class="icono-caja" aria-hidden="true">⚡</div>
+          <h3>Infraestructura 10 Gbps</h3>
+          <p>
+            Conexión por cable y Wi-Fi 6E dedicada con doble línea redundante, pantallas 4K bajo
+            demanda y puestos ergonómicos preparados para jornadas intensas de desarrollo.
+          </p>
+        </article>
+
+        <!-- Ventaja 2 -->
+        <article class="tarjeta animar-entrada retraso-2">
+          <div class="icono-caja" aria-hidden="true">🚀</div>
+          <h3>Comunidad y Formación Tech</h3>
+          <p>
+            Conecta con desarrolladores, diseñadores y fundadores. Acceso preferente a bootcamps,
+            charlas semanales de arquitectura, Docker, IA y sesiones de networking real.
+          </p>
+        </article>
+
+        <!-- Ventaja 3 -->
+        <article class="tarjeta animar-entrada retraso-3">
+          <div class="icono-caja" aria-hidden="true">🔐</div>
+          <h3>Salas y Acceso 24/7</h3>
+          <p>
+            Trabaja a tu ritmo con acceso biométrico los 365 días del año, cabinas insonorizadas
+            para videollamadas, salas de reuniones con pizarra interactiva y café de especialidad.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Espacio reservado para T04 (Galería y Testimonios) -->
   </main>
 
-  <!-- Pie de página común (T02) -->
+  <!-- Pie de página común reutilizable (T02) -->
   <footer class="site-footer">
     <div class="contenedor footer-grid">
       <div>
